@@ -1,0 +1,32 @@
+<div class="max-w-2xl mx-auto bg-white p-10 rounded-[2.5rem] shadow-xl border border-blue-100">
+    <h2 class="text-3xl font-black text-blue-900 mb-6 text-center">Edit Disease Information</h2>
+    
+    <form action="/admin/update-disease/<%= disease._id %>" method="POST" class="space-y-5">
+        <div>
+            <label class="block text-sm font-bold text-blue-900 mb-1 px-1">Disease Name</label>
+            <input type="text" name="name" value="<%= disease.name %>" required 
+                class="w-full p-4 bg-blue-50 rounded-2xl outline-none border border-transparent focus:border-blue-300">
+        </div>
+        
+        <div>
+            <label class="block text-sm font-bold text-blue-900 mb-1 px-1">Description</label>
+            <textarea name="description" rows="3" required 
+                class="w-full p-4 bg-blue-50 rounded-2xl outline-none border border-transparent focus:border-blue-300"><%= disease.description %></textarea>
+        </div>
+        
+        <div>
+            <label class="block text-sm font-bold text-blue-900 mb-1 px-1">Symptoms</label>
+            <input type="text" name="symptoms" value="<%= disease.symptoms %>"
+                class="w-full p-4 bg-blue-50 rounded-2xl outline-none border border-transparent focus:border-blue-300">
+        </div>
+        
+        <div>
+            <label class="block text-sm font-bold text-blue-900 mb-1 px-1">What to do next</label>
+            <textarea name="nextSteps" rows="2" 
+                class="w-full p-4 bg-blue-50 rounded-2xl outline-none border border-transparent focus:border-blue-300"><%= disease.nextSteps %></textarea>
+        </div>
+        
+        <button type="submit" class="w-full bg-blue-600 text-white font-bold py-4 rounded-2xl hover:bg-blue-700 transition">Save Changes</button>
+    </form>
+    <p class="text-center mt-6"><a href="/admin/manage-list" class="text-blue-400 hover:underline">Cancel</a></p>
+</div>

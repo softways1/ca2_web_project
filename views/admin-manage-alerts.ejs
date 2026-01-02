@@ -1,0 +1,45 @@
+<div class="max-w-5xl mx-auto pb-20">
+    <h1 class="text-3xl font-black text-blue-900 mb-8">Manage Currently Spreading Alerts</h1>
+
+    <div class="bg-white p-8 rounded-[2.5rem] shadow-xl border border-red-50 mb-10">
+        <h2 class="text-xl font-bold text-red-600 mb-6">Add New Alert</h2>
+        <form action="/admin/add-alert" method="POST" class="grid md:grid-cols-2 gap-4">
+            <input type="text" name="diseaseName" placeholder="Disease (e.g. Dengue)" required class="p-4 bg-gray-50 rounded-2xl outline-none border focus:border-red-400">
+            <input type="text" name="location" placeholder="Location" required class="p-4 bg-gray-50 rounded-2xl outline-none border focus:border-red-400">
+            <select name="severity" class="p-4 bg-gray-50 rounded-2xl outline-none border">
+                <option value="Low">Low Severity</option>
+                <option value="Medium" selected>Medium Severity</option>
+                <option value="High">High Severity</option>
+                <option value="Critical">Critical Outbreak</option>
+            </select>
+            <input type="text" name="status" placeholder="Status (e.g. Monitoring)" class="p-4 bg-gray-50 rounded-2xl outline-none border focus:border-red-400">
+            <button type="submit" class="md:col-span-2 bg-red-500 text-white font-bold py-4 rounded-2xl hover:bg-red-600 transition shadow-lg">Push Live Alert</button>
+        </form>
+    </div>
+
+    <div class="bg-white rounded-[2.5rem] shadow-xl overflow-hidden border">
+        <table class="w-full text-left">
+            <thead class="bg-gray-50 text-blue-900">
+                <tr>
+                    <th class="px-8 py-4">Alert Details</th>
+                    <th class="px-8 py-4 text-center">Action</th>
+                </tr>
+            </thead>
+            <tbody class="divide-y">
+                <% alerts.forEach(alert => { %>
+                    <tr class="hover:bg-red-50/30 transition">
+                        <td class="px-8 py-6">
+                            <div class="font-black text-red-600 text-lg"><%= alert.diseaseName %></div>
+                            <div class="text-sm text-gray-500"><%= alert.location %> • Status: <%= alert.status %></div>
+                        </td>
+                        <td class="px-8 py-6">
+                            <form action="/admin/delete-alert/<%= alert._id %>" method="POST" class="flex justify-center">
+                                <button class="text-red-400 font-bold hover:text-red-600">Remove</button>
+                            </form>
+                        </td>
+                    </tr>
+                <% }) %>
+            </tbody>
+        </table>
+    </div>
+</div>

@@ -1,0 +1,18 @@
+<div class="max-w-2xl mx-auto bg-white p-10 rounded-[2.5rem] shadow-xl border border-blue-100">
+    <h2 class="text-3xl font-black text-blue-900 mb-6 text-center text-blue-600">Direct Disease Upload</h2>
+    
+    <form action="/admin/add-disease" method="POST" class="space-y-5">
+        <input type="text" name="name" placeholder="Disease Name" required class="w-full p-4 bg-blue-50 rounded-2xl outline-none border border-transparent focus:border-blue-300">
+        
+        <textarea name="description" placeholder="Short Description" rows="3" required class="w-full p-4 bg-blue-50 rounded-2xl outline-none border border-transparent focus:border-blue-300"></textarea>
+        
+        <input type="text" name="symptoms" placeholder="Symptoms (e.g. High Fever, Cough)" class="w-full p-4 bg-blue-50 rounded-2xl outline-none border border-transparent focus:border-blue-300">
+        
+        <input type="text" name="tests" placeholder="Medical Tests (e.g. PCR Test, Blood Test)" class="w-full p-4 bg-blue-50 rounded-2xl outline-none border border-transparent focus:border-blue-300">
+        
+        <textarea name="nextSteps" placeholder="What to do next / Advice" rows="2" class="w-full p-4 bg-blue-50 rounded-2xl outline-none border border-transparent focus:border-blue-300"></textarea>
+        
+        <button type="submit" class="w-full bg-blue-600 text-white font-bold py-4 rounded-2xl hover:bg-blue-700 transition">Publish Immediately</button>
+    </form>
+    <p class="text-center mt-6"><a href="/admin/dashboard" class="text-blue-400 hover:underline">← Back to Dashboard</a></p>
+</div>

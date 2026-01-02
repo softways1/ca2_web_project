@@ -1,0 +1,49 @@
+<div class="max-w-4xl mx-auto">
+    <div class="text-center mb-12">
+        <h1 class="text-4xl font-black text-blue-900 mb-4">Symptom Search</h1>
+        <p class="text-blue-500">Enter your symptoms to find relevant health information and advice.</p>
+    </div>
+
+    <div class="bg-white p-8 rounded-[2.5rem] shadow-xl border border-blue-50 mb-12">
+        <form action="/symptoms/check" method="POST" class="flex flex-col md:flex-row gap-4">
+            <input type="text" name="userSymptoms" required 
+                placeholder="e.g., Fever, Headache, Joint pain..." 
+                class="flex-1 px-6 py-4 rounded-2xl bg-blue-50 border-none focus:ring-2 focus:ring-blue-400 outline-none text-blue-900 placeholder-blue-300">
+            <button type="submit" class="bg-blue-600 hover:bg-blue-700 text-white font-bold px-8 py-4 rounded-2xl transition duration-300 shadow-lg shadow-blue-100">
+                Check Symptoms
+            </button>
+        </form>
+    </div>
+
+    <% if (typeof results !== 'undefined') { %>
+        <div class="space-y-6">
+            <% if (results.length > 0) { %>
+                <h2 class="text-xl font-bold text-blue-900 px-2">Possible Matches:</h2>
+                <% results.forEach(disease => { %>
+                    <div class="bg-white p-8 rounded-3xl shadow-sm border-l-8 border-blue-500 hover:shadow-md transition">
+                        <div class="flex justify-between items-start mb-4">
+                            <h3 class="text-2xl font-bold text-blue-900"><%= disease.name %></h3>
+                            <span class="bg-blue-100 text-blue-600 text-xs font-black px-3 py-1 rounded-full uppercase">Verified</span>
+                        </div>
+                        <p class="text-gray-600 mb-6"><%= disease.description %></p>
+                        
+                        <div class="bg-blue-50 p-6 rounded-2xl border border-blue-100">
+                            <h4 class="flex items-center text-blue-800 font-bold mb-2">
+                                <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 mr-2" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+                                </svg>
+                                What to do next:
+                            </h4>
+                            <p class="text-blue-700"><%= disease.nextSteps %></p>
+                        </div>
+                    </div>
+                <% }) %>
+            <% } else { %>
+                <div class="bg-orange-50 border border-orange-100 p-8 rounded-3xl text-center">
+                    <p class="text-orange-700 font-bold">No direct matches found for those symptoms.</p>
+                    <p class="text-orange-600 text-sm mt-1">Please try different keywords or consult a doctor in Punjab.</p>
+                </div>
+            <% } %>
+        </div>
+    <% } %>
+</div>

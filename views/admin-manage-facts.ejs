@@ -1,0 +1,45 @@
+<div class="max-w-5xl mx-auto pb-20">
+    <div class="flex justify-between items-center mb-8">
+        <h1 class="text-3xl font-black text-blue-900">Manage Health Quick Facts</h1>
+        <a href="/admin/dashboard" class="text-blue-500 font-bold hover:underline">← Dashboard</a>
+    </div>
+
+    <div class="bg-white p-8 rounded-[2.5rem] shadow-xl border border-yellow-50 mb-10">
+        <h2 class="text-xl font-bold text-yellow-600 mb-6 uppercase tracking-wider text-sm">Add New Fact Card</h2>
+        <form action="/admin/add-fact" method="POST" class="grid md:grid-cols-3 gap-4">
+            <input type="text" name="emoji" placeholder="Emoji (e.g. 🍎)" required class="p-4 bg-gray-50 rounded-2xl outline-none border focus:border-yellow-400 text-center text-2xl">
+            <input type="text" name="title" placeholder="Fact Title" required class="md:col-span-2 p-4 bg-gray-50 rounded-2xl outline-none border focus:border-yellow-400">
+            <textarea name="content" placeholder="Short fact description..." required class="md:col-span-3 p-4 bg-gray-50 rounded-2xl outline-none border focus:border-yellow-400" rows="2"></textarea>
+            <button type="submit" class="md:col-span-3 bg-yellow-500 text-white font-bold py-4 rounded-2xl hover:bg-yellow-600 transition shadow-lg">Add Fact to Homepage</button>
+        </form>
+    </div>
+
+    <div class="bg-white rounded-[2.5rem] shadow-xl overflow-hidden border">
+        <table class="w-full text-left">
+            <thead class="bg-gray-50 text-blue-900">
+                <tr>
+                    <th class="px-8 py-4">Fact Details</th>
+                    <th class="px-8 py-4 text-center">Action</th>
+                </tr>
+            </thead>
+            <tbody class="divide-y">
+                <% facts.forEach(fact => { %>
+                    <tr class="hover:bg-yellow-50/30 transition">
+                        <td class="px-8 py-6 flex items-center gap-4">
+                            <span class="text-3xl"><%= fact.emoji %></span>
+                            <div>
+                                <div class="font-bold text-blue-900"><%= fact.title %></div>
+                                <div class="text-xs text-gray-500"><%= fact.content %></div>
+                            </div>
+                        </td>
+                        <td class="px-8 py-6">
+                            <form action="/admin/delete-fact/<%= fact._id %>" method="POST" class="flex justify-center">
+                                <button class="text-red-400 font-bold hover:text-red-600">Remove</button>
+                            </form>
+                        </td>
+                    </tr>
+                <% }) %>
+            </tbody>
+        </table>
+    </div>
+</div>

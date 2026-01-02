@@ -1,0 +1,24 @@
+<div class="container mx-auto p-8">
+    <a href="/" class="text-blue-600 hover:underline">← Back to Dashboard</a>
+    
+    <div class="bg-white rounded-[2.5rem] shadow-xl p-10 mt-6 border border-blue-50">
+        <h1 class="text-4xl font-black text-blue-900 mb-4"><%= disease.name %></h1>
+        
+        <div class="space-y-6">
+            <section>
+                <h3 class="text-xl font-bold text-blue-800">Description</h3>
+                <p class="text-gray-600 leading-relaxed"><%= disease.description %></p>
+            </section>
+
+            <section>
+                <h3 class="text-xl font-bold text-blue-800">Symptoms</h3>
+                <p class="text-gray-600 leading-relaxed"><%= disease.symptoms %></p>
+            </section>
+
+            <section class="bg-blue-50 p-6 rounded-2xl">
+                <h3 class="text-xl font-bold text-blue-900">Next Steps & Recommendations</h3>
+                <p class="text-blue-800 leading-relaxed"><%= disease.nextSteps %></p>
+            </section>
+        </div>
+    </div>
+</div>

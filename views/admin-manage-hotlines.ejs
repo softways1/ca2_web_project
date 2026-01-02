@@ -1,0 +1,67 @@
+<div class="max-w-5xl mx-auto pb-20">
+    <h1 class="text-3xl font-black text-blue-900 mb-8">Manage Emergency Hotlines</h1>
+
+    <div class="bg-white p-8 rounded-[2.5rem] shadow-xl border border-blue-50 mb-10">
+        <h2 class="text-xl font-bold text-blue-600 mb-6 text-center">Add New Emergency Resource</h2>
+        <form action="/admin/add-hotline" method="POST" class="grid md:grid-cols-2 gap-4">
+            
+            <input type="text" name="label" placeholder="Resource Name (e.g. Rescue 1122)" required 
+                   class="p-4 bg-gray-50 rounded-2xl outline-none border focus:border-blue-400">
+            
+            <input type="text" name="phone" placeholder="Phone Number (e.g. 1122)" required 
+                   class="p-4 bg-gray-50 rounded-2xl outline-none border focus:border-blue-400">
+            
+            <input type="text" name="website" placeholder="Website URL (e.g. https://...)" 
+                   class="p-4 bg-gray-50 rounded-2xl outline-none border focus:border-blue-400">
+            
+            <input type="text" name="address" placeholder="Physical Address (Optional)" 
+                   class="p-4 bg-gray-50 rounded-2xl outline-none border focus:border-blue-400">
+            
+            <input type="number" name="order" placeholder="Display Priority (0 = low)" 
+                   class="p-4 bg-gray-50 rounded-2xl outline-none border focus:border-blue-400 md:col-span-2">
+
+            <button type="submit" class="md:col-span-2 bg-blue-600 text-white font-bold py-4 rounded-2xl hover:bg-blue-700 transition">
+                Save Emergency Link
+            </button>
+        </form>
+    </div>
+
+    <div class="bg-white rounded-[2.5rem] shadow-xl overflow-hidden border border-blue-50">
+        <table class="w-full text-left">
+            <thead class="bg-blue-50">
+                <tr>
+                    <th class="px-8 py-4 text-blue-900 font-black">Service</th>
+                    <th class="px-8 py-4 text-blue-900 font-black text-center">Contact</th>
+                    <th class="px-8 py-4 text-blue-900 font-black text-center">Actions</th>
+                </tr>
+            </thead>
+            <tbody class="divide-y divide-blue-50">
+                <% emergencyLinks.forEach(link => { %>
+                    <tr class="hover:bg-blue-50/50 transition">
+                        <td class="px-8 py-6">
+                            <div class="font-bold text-blue-900"><%= link.label %></div>
+                            <% if(link.address) { %>
+                                <div class="text-xs text-gray-400 italic mt-1"><%= link.address %></div>
+                            <% } %>
+                        </td>
+                        <td class="px-8 py-6 text-center">
+                            <div class="inline-block px-4 py-1 bg-blue-100 text-blue-600 rounded-full text-sm font-bold">
+                                <%= link.phone %>
+                            </div>
+                            <% if(link.website) { %>
+                                <a href="<%= link.website %>" target="_blank" class="block text-[10px] text-blue-400 mt-1 hover:underline">Visit Website</a>
+                            <% } %>
+                        </td>
+                        <td class="px-8 py-6">
+                            <form action="/admin/delete-hotline/<%= link._id %>" method="POST" class="flex justify-center">
+                                <button class="bg-red-50 text-red-500 px-4 py-2 rounded-xl text-xs font-bold hover:bg-red-500 hover:text-white transition">
+                                    Remove
+                                </button>
+                            </form>
+                        </td>
+                    </tr>
+                <% }) %>
+            </tbody>
+        </table>
+    </div>
+</div>

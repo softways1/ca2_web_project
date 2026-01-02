@@ -1,0 +1,17 @@
+<div class="max-w-2xl mx-auto bg-white p-10 rounded-[2.5rem] shadow-xl border border-blue-100">
+    <h2 class="text-2xl font-black text-blue-900 mb-6">Modify Prevention Tip</h2>
+    <form action="/admin/update-prevention/<%= tip._id %>" method="POST" class="space-y-4">
+        <input type="text" name="title" value="<%= tip.title %>" class="w-full p-4 bg-blue-50 rounded-2xl outline-none">
+        
+        <select name="category" class="w-full p-4 bg-blue-50 rounded-2xl outline-none font-bold">
+            <option value="Hygiene" <%= tip.category === 'Hygiene' ? 'selected' : '' %>>Hygiene</option>
+            <option value="Vaccination" <%= tip.category === 'Vaccination' ? 'selected' : '' %>>Vaccination</option>
+            <option value="Lifestyle" <%= tip.category === 'Lifestyle' ? 'selected' : '' %>>Lifestyle</option>
+            <option value="Environment" <%= tip.category === 'Environment' ? 'selected' : '' %>>Environment</option>
+        </select>
+
+        <textarea name="description" rows="4" class="w-full p-4 bg-blue-50 rounded-2xl outline-none"><%= tip.description %></textarea>
+        
+        <button type="submit" class="w-full bg-blue-600 text-white font-bold py-4 rounded-2xl">Update Tip</button>
+    </form>
+</div>
